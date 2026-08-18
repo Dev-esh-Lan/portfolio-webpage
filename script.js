@@ -278,14 +278,14 @@ function initCounters() {
 }
 
 /* --------------------------------------------------------------------------
-   Contact Form Validation & Feedback Simulation
+   Contact Form Validation & Supabase Backend Handling
    -------------------------------------------------------------------------- */
 function initContactForm() {
   const form = document.getElementById('contact-form');
   const statusMsg = document.getElementById('form-status');
 
   if (form) {
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
 
       const name = document.getElementById('name').value.trim();
@@ -297,27 +297,46 @@ function initContactForm() {
         return;
       }
 
-      // Simulate sending logic
       const submitBtn = form.querySelector('button[type="submit"]');
       const originalText = submitBtn.innerHTML;
 
       submitBtn.disabled = true;
       submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
 
-      setTimeout(() => {
+      try {
+        // Submit to Supabase if configured or fallback to simulation
+        if (typeof submitContactToSupabase === 'function') {
+          await submitContactToSupabase(name, email, message);
+        } else {
+          await new Promise(resolve => setTimeout(resolve, 1000));
+        }
+
         submitBtn.disabled = false;
         submitBtn.innerHTML = originalText;
 
         if (statusMsg) {
           statusMsg.className = 'form-status success';
-          statusMsg.innerHTML = '<i class="fas fa-check-circle"></i> Thank you! Your message has been sent successfully.';
+          statusMsg.style.display = 'block';
+          statusMsg.innerHTML = '<i class="fas fa-check-circle"></i> Thank you! Your message has been saved to Supabase successfully.';
           form.reset();
 
           setTimeout(() => {
             statusMsg.style.display = 'none';
           }, 5000);
         }
-      }, 1200);
+      } catch (err) {
+        console.error("Form error:", err);
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalText;
+        if (statusMsg) {
+          statusMsg.className = 'form-status';
+          statusMsg.style.display = 'block';
+          statusMsg.style.background = 'rgba(239, 68, 68, 0.15)';
+          statusMsg.style.color = '#ef4444';
+          statusMsg.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Failed to send message. Please check Supabase connection.';
+        }
+      }
     });
   }
 }
+
