@@ -3,9 +3,9 @@
    ========================================================================== */
 
 // Configurable Supabase credentials
-// Replace window.SUPABASE_URL and window.SUPABASE_ANON_KEY with your actual Supabase credentials
-window.SUPABASE_URL = window.SUPABASE_URL || "YOUR_SUPABASE_URL_HERE";
+window.SUPABASE_URL = window.SUPABASE_URL || "https://cokbggjpfzclsmyiwsps.supabase.co";
 window.SUPABASE_ANON_KEY = window.SUPABASE_ANON_KEY || "YOUR_SUPABASE_ANON_KEY_HERE";
+
 
 // Initialize client if library is available
 let supabaseClient = null;
