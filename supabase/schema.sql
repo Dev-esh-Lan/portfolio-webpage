@@ -16,19 +16,19 @@ CREATE TABLE IF NOT EXISTS public.contact_messages (
 -- Enable Row Level Security (RLS) on contact_messages
 ALTER TABLE public.contact_messages ENABLE ROW LEVEL SECURITY;
 
--- Allow anonymous & public user to insert contact form messages
+-- Allow public inserts & selects to contact_messages
 CREATE POLICY "Allow public inserts to contact_messages"
     ON public.contact_messages
     FOR INSERT
     TO anon, authenticated
     WITH CHECK (true);
 
--- Only authenticated users (admins) can view or modify messages
-CREATE POLICY "Allow admin select contact_messages"
+CREATE POLICY "Allow public select contact_messages"
     ON public.contact_messages
     FOR SELECT
-    TO authenticated
+    TO anon, authenticated
     USING (true);
+
 
 
 -- 2. Create Projects Table for Dynamic Portfolio Items
