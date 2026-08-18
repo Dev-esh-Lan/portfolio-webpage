@@ -1,10 +1,13 @@
 /* ==========================================================================
    Supabase Client Configuration for Developer Portfolio
+   Live connected backend
    ========================================================================== */
+
 
 // Configurable Supabase credentials
 window.SUPABASE_URL = window.SUPABASE_URL || "https://cokbggjpfzclsmyiwsps.supabase.co";
-window.SUPABASE_ANON_KEY = window.SUPABASE_ANON_KEY || "YOUR_SUPABASE_ANON_KEY_HERE";
+window.SUPABASE_ANON_KEY = window.SUPABASE_ANON_KEY || "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNva2JnZ2pwZnpjbHNteWl3c3BzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODcwNzQwMDIsImV4cCI6MjEwMjY1MDAwMn0.35gA-AhgRG9mAvTBlAuXs6CLJGe8XfWo9sWCzYFma20";
+
 
 
 // Initialize client if library is available
